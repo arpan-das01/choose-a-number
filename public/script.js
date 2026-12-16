@@ -6,7 +6,7 @@ const url = new URL("http://127.0.0.1:3000/");
 async function submitValue(value){
     try {
         const options = {
-            medhod: "POST",
+            method: "POST",
             headers: {
                 "Content-Type": "application/json",
             },
@@ -17,6 +17,7 @@ async function submitValue(value){
 
         if (!response.ok)
             throw new Error(`Response Status: ${response.status}`);
+        console.log(response.body);
    
         return true;
     } catch (error) {
