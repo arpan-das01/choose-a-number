@@ -21,15 +21,21 @@ const server = createServer((req, res) => {
   .on("end", () =>{
     body = Buffer.concat(body).toString();
     console.log("request stream ended");
-    let numberValue = Number(body);
 
-    if(typeof(numberValue) === "number" && req.method === "POST"){
-      console.log("received a number\nValue:", numberValue);
+    if (req.method === "POST") {
+      body = JSON.parse(body);
+      let numberValue = body.number;
 
       res.statusCode = 200;
-      res.setHeader('Content-Type', 'text/plain');
+      res.setHeader('Content-Type', 'application/json');
       res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
+      res.write(JSON.stringify({submittedNumber: numberValue}));
       res.end(`received number\nValue: ${numberValue}`);
+    } else if (req.method === "OPTIONS") {
+      res.statusCode = 200;
+      res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+      res.end();
     }
   });
 });
