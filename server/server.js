@@ -29,8 +29,7 @@ const server = createServer((req, res) => {
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/json');
       res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
-      res.write(JSON.stringify({submittedNumber: numberValue}));
-      res.end(`received number\nValue: ${numberValue}`);
+      res.end(JSON.stringify({submittedNumber: numberValue}));
     } else if (req.method === "OPTIONS") {
       res.statusCode = 200;
       res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
