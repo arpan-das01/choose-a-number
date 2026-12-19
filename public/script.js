@@ -44,21 +44,4 @@ form.addEventListener("submit", async (event) => {
         activeMessage.textContent = "Your number has been submitted successfully!"
     else
         activeMessage.textContent = "Uh-oh! Something went wrong!"
-    
-
-    
-    /*try{
-        const response = await fetch(url, {
-        method: "POST",
-        headers: {
-            "Content-Type": "text/plain",
-        },
-        body: numberString,
-        });
-        console.log(response);
-    }catch(error){
-        console.log(error);
-    }
-    
-    console.log("value submitted 2");*/
 });
