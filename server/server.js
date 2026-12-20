@@ -1,7 +1,16 @@
 import { createServer } from 'node:http';
+import { DatabaseSync } from 'node:sqlite';
 
 const hostname = '127.0.0.1';
 const port = 3000;
+const db = new DatabaseSync('data.db');
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS submissionData(
+  numbers INTEGER PRIMARY KEY CHECK(number BETWEEN 0 AND 1000),
+  count INTEGER
+  ) STRICT
+`);
 
 const server = createServer((req, res) => {
   let body = [];
