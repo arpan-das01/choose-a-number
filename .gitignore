@@ -5,3 +5,4 @@ desktop.ini
 *.env
 *.log
 node_modules/
+*.db

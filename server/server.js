@@ -7,10 +7,27 @@ const db = new DatabaseSync('data.db');
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS submissionData(
-  numbers INTEGER PRIMARY KEY CHECK(number BETWEEN 0 AND 1000),
+  numbers INTEGER PRIMARY KEY CHECK(numbers BETWEEN 0 AND 1000),
   count INTEGER
   ) STRICT
 `);
+
+function storeNumberToDatabase(number){
+  try {
+    const insert = db.prepare(`
+      INSERT INTO submissionData (numbers, count)
+      VALUES (?, 1)
+      ON CONFLICT(numbers)
+      DO UPDATE SET count = count + 1
+    `);
+    insert.run(number);
+    console.log("success");
+    return true;
+  } catch (error) {
+    console.log(`Failed to store number to the database!\n${error}`);
+    return false;
+  }
+}
 
 const server = createServer((req, res) => {
   let body = [];
@@ -35,10 +52,17 @@ const server = createServer((req, res) => {
       body = JSON.parse(body);
       let numberValue = body.number;
 
-      res.statusCode = 200;
-      res.setHeader('Content-Type', 'application/json');
-      res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
-      res.end(JSON.stringify({submittedNumber: numberValue}));
+      if (storeNumberToDatabase(numberValue)) {
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'application/json');
+        res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
+        res.end(JSON.stringify({submittedNumber: numberValue}));
+      } else {
+        res.statusCode = 500;
+        res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
+        res.end();
+      }
+      
     } else if (req.method === "OPTIONS") {
       res.statusCode = 200;
       res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
