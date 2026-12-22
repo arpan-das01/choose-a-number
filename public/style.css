@@ -26,10 +26,14 @@ p{
 input{
     min-width: 160px;
 }
+#submit-button{
+    background-color: yellow;
+    color: black;
+}
 #input-area{
     display: grid;
     justify-items: center;
-    gap: 10%;    
+    gap: 0.5rem;   
 
     padding: 2%;
     background-color: #121212;
