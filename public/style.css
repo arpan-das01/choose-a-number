@@ -1,5 +1,6 @@
 *{
     box-sizing: border-box;
+    margin: 0;
 }
 body{
     display: grid;
@@ -23,6 +24,12 @@ p{
     color: white;
     /*border: 1px solid white;*/
 }
+#message-container{
+    background-color: #121212;
+    margin-bottom: 0.3rem;
+    border-radius: 0.3rem;
+    padding: 0 2rem;
+}
 input{
     min-width: 160px;
     border: none;
@@ -33,6 +40,7 @@ input{
     border: none;
 }
 #input-area{
+    align-self: start;
     display: grid;
     justify-items: center;
     gap: 0.5rem;   
