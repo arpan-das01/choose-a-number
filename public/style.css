@@ -25,10 +25,12 @@ p{
 }
 input{
     min-width: 160px;
+    border: none;
 }
 #submit-button{
     background-color: yellow;
     color: black;
+    border: none;
 }
 #input-area{
     display: grid;
