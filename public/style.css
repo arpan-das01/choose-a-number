@@ -3,6 +3,7 @@
 }
 body{
     display: grid;
+    grid-template-rows: 1fr auto 1fr;
     justify-items: center;
     background-color: #262626;
     /*border: 1px solid green;*/
@@ -26,7 +27,6 @@ input{
     min-width: 160px;
 }
 #input-area{
-    align-self: start;
     display: grid;
     justify-items: center;
     gap: 10%;    
