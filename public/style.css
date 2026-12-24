@@ -24,9 +24,6 @@ p{
     color: white;
     /*border: 1px solid white;*/
 }
-#message-container[hidden] {
-    display: none;
-}
 #message-container{
     background-color: #121212;
     margin-bottom: 0.3rem;
