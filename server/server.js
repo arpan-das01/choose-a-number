@@ -29,6 +29,13 @@ function storeNumberToDatabase(number){
   }
 }
 
+function validateNumber(number){
+  if (Number.isInteger(number) && number >= 0 && number <= 1000)
+    return true;
+  else
+    return false;
+}
+
 const server = createServer((req, res) => {
   let body = [];
   
@@ -52,7 +59,7 @@ const server = createServer((req, res) => {
       body = JSON.parse(body);
       let numberValue = body.number;
 
-      if (storeNumberToDatabase(numberValue)) {
+      if (storeNumberToDatabase(numberValue) && validateNumber(numberValue)) {
         res.statusCode = 200;
         res.setHeader('Content-Type', 'application/json');
         res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
