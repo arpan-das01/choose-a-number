@@ -11,7 +11,7 @@ async function submitValue(value){
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({ number: value})
+            body: JSON.stringify({ number: Number(value)})
         }
 
         const response = await fetch(url, options);
