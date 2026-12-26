@@ -29,6 +29,28 @@ function storeNumberToDatabase(number){
   }
 }
 
+function getDistributionStats(){
+  try {
+    const distributionStats = db.prepare(`
+      SELECT SUM(count) AS totalCount
+      FROM submissionData
+      WHERE numbers >= ? AND numbers <= ?
+    `);
+    const result = [];
+
+    result.push(distributionStats.get(0, 200).totalCount);
+    result.push(distributionStats.get(201, 400).totalCount);
+    result.push(distributionStats.get(401, 600).totalCount);
+    result.push(distributionStats.get(601, 800).totalCount);
+    result.push(distributionStats.get(801, 1000).totalCount);
+
+    console.log(result);
+    return result;    
+  } catch (error) {
+    console.log(`Failed to retrive data from the database!\n${error}`);
+    return null;    
+  }
+}
 function validateNumber(number){
   if (Number.isInteger(number) && number >= 0 && number <= 1000)
     return true;
@@ -75,9 +97,14 @@ const server = createServer((req, res) => {
       res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
       res.setHeader("Access-Control-Allow-Headers", "Content-Type");
       res.end();
-    } else if (req.method === "GET") {
+    } else if (req.method === "GET" && req.url === '/') {
       res.statusCode = 200;
       res.end();
+    } else if (req.method === "GET" && req.url === "/api/stats") {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json');
+      res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
+      res.end(JSON.stringify(getDistributionStats()));
     }
   });
 });
