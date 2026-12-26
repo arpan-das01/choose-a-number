@@ -105,6 +105,11 @@ const server = createServer((req, res) => {
       res.setHeader('Content-Type', 'application/json');
       res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
       res.end(JSON.stringify(getDistributionStats()));
+    } else {
+      res.statusCode = 404;
+      res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify({error: "This route does not exist!"}));
     }
   });
 });
