@@ -79,6 +79,9 @@ input{
     color: black;
     border: none;
 }
+#input-area[hidden] {
+    display: none;
+}
 #input-area{
     align-self: start;
     display: grid;

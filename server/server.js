@@ -12,6 +12,8 @@ db.exec(`
   ) STRICT
 `);
 
+/*db.exec(`DELETE FROM submissionData`);*/
+
 function storeNumberToDatabase(number){
   try {
     const insert = db.prepare(`

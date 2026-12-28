@@ -1,4 +1,4 @@
-const form = document.getElementById("input-area")
+const form = document.getElementById("input-area");
 const input = document.getElementById("random-number");
 const activeMessage = document.getElementById("active-message");
 const messageContainer = document.getElementById("message-container");
@@ -116,6 +116,7 @@ form.addEventListener("submit", async (event) => {
         updateStatsMessage(input.value);
         messageContainer.hidden = true;
         statContainer.hidden = false;
+        form.hidden = true;
     } else {
         activeMessage.textContent = "Uh-oh! Something went wrong!"
         statContainer.hidden = true;
