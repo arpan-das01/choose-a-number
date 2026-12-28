@@ -11,6 +11,12 @@ const bar3 = document.getElementById("bar-3");
 const bar4 = document.getElementById("bar-4");
 const bar5 = document.getElementById("bar-5");
 
+const percentage1 = document.getElementById("percentage-1");
+const percentage2 = document.getElementById("percentage-2");
+const percentage3 = document.getElementById("percentage-3");
+const percentage4 = document.getElementById("percentage-4");
+const percentage5 = document.getElementById("percentage-5");
+
 const url = new URL("http://127.0.0.1:3000/");
 
 async function submitValue(value){
@@ -55,33 +61,33 @@ function updateStats(rawCounts){
     const totalCount = rawCounts.reduce((accumulator, currentItemValue) => accumulator + currentItemValue, 0);
 
     bar1.style.width = `${rawCounts[0]*100/totalCount}%`;
-    bar1.textContent = `${(rawCounts[0]*100/totalCount).toFixed(2)}%`;
+    percentage1.textContent = `${(rawCounts[0]*100/totalCount).toFixed(2)}%`;
 
     bar2.style.width = `${rawCounts[1]*100/totalCount}%`;
-    bar2.textContent = `${(rawCounts[1]*100/totalCount).toFixed(2)}%`;
+    percentage2.textContent = `${(rawCounts[1]*100/totalCount).toFixed(2)}%`;
 
     bar3.style.width = `${rawCounts[2]*100/totalCount}%`;
-    bar3.textContent = `${(rawCounts[2]*100/totalCount).toFixed(2)}%`;
+    percentage3.textContent = `${(rawCounts[2]*100/totalCount).toFixed(2)}%`;
 
     bar4.style.width = `${rawCounts[3]*100/totalCount}%`;
-    bar4.textContent = `${(rawCounts[3]*100/totalCount).toFixed(2)}%`;
+    percentage4.textContent = `${(rawCounts[3]*100/totalCount).toFixed(2)}%`;
 
     bar5.style.width = `${rawCounts[4]*100/totalCount}%`;
-    bar5.textContent = `${(rawCounts[4]*100/totalCount).toFixed(2)}%`;
+    percentage5.textContent = `${(rawCounts[4]*100/totalCount).toFixed(2)}%`;
 }
 
 function updateStatsMessage(value){
     let percentage = null;
     if (value >= 0 && value <= 200)
-        percentage = bar1.textContent;
+        percentage = percentage1.textContent;
     else if (value >= 201 && value <= 400)
-        percentage = bar2.textContent;
+        percentage = percentage2.textContent;
     else if (value >= 401 && value <= 600)
-        percentage = bar3.textContent;
+        percentage = percentage3.textContent;
     else if (value >= 601 && value <= 800)
-        percentage = bar4.textContent;
+        percentage = percentage4.textContent;
     else if (value >= 801 && value <= 1000)
-        percentage = bar5.textContent;
+        percentage = percentage5.textContent;
 
     statMessage.textContent = `You're among ${percentage} of the poeple!`;
 }
