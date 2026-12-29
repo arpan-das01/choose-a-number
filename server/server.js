@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
+import { readFile } from 'node:fs/promises'
 
 const hostname = '127.0.0.1';
 const port = 3000;
@@ -79,9 +80,29 @@ const server = createServer((req, res) => {
     body = Buffer.concat(body).toString();
     console.log("request stream ended");
 
-    if (req.method === "POST") {
+    if (req.method === "GET") {
+      if (req.url === '/') {
+
+      } else if (req.url === "/style.css") {
+
+      } else if (req.url === "/script.js") {
+
+      } else if (req.url === "/api/stats") {
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'application/json');
+        res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
+        res.end(JSON.stringify(getDistributionStats()));
+      }
+
+    } else if (req.method === "OPTIONS") {
+      res.statusCode = 200;
+      res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+      res.end();
+
+    } else if (req.method === "POST") {
       body = JSON.parse(body);
-      let numberValue = body.number;
+      const numberValue = body.number;
 
       if (storeNumberToDatabase(numberValue) && validateNumber(numberValue)) {
         res.statusCode = 200;
@@ -93,20 +114,7 @@ const server = createServer((req, res) => {
         res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
         res.end();
       }
-      
-    } else if (req.method === "OPTIONS") {
-      res.statusCode = 200;
-      res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
-      res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-      res.end();
-    } else if (req.method === "GET" && req.url === '/') {
-      res.statusCode = 200;
-      res.end();
-    } else if (req.method === "GET" && req.url === "/api/stats") {
-      res.statusCode = 200;
-      res.setHeader('Content-Type', 'application/json');
-      res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
-      res.end(JSON.stringify(getDistributionStats()));
+
     } else {
       res.statusCode = 404;
       res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
