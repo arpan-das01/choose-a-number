@@ -73,6 +73,21 @@ const server = createServer((req, res) => {
     console.error(err);
   })
 
+  if (req.method === "GET") {
+    if (req.url === '/') {
+
+    } else if (req.url === "/style.css") {
+
+    } else if (req.url === "/script.js") {
+
+    } else if (req.url === "/api/stats") {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json');
+      res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
+      res.end(JSON.stringify(getDistributionStats()));
+    }
+  }
+
   req.on("data", (chunk) => { // this part will store req body in body array
     body.push(chunk);
   })
@@ -80,21 +95,7 @@ const server = createServer((req, res) => {
     body = Buffer.concat(body).toString();
     console.log("request stream ended");
 
-    if (req.method === "GET") {
-      if (req.url === '/') {
-
-      } else if (req.url === "/style.css") {
-
-      } else if (req.url === "/script.js") {
-
-      } else if (req.url === "/api/stats") {
-        res.statusCode = 200;
-        res.setHeader('Content-Type', 'application/json');
-        res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
-        res.end(JSON.stringify(getDistributionStats()));
-      }
-
-    } else if (req.method === "OPTIONS") {
+    if (req.method === "OPTIONS") {
       res.statusCode = 200;
       res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
       res.setHeader("Access-Control-Allow-Headers", "Content-Type");
