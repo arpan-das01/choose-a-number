@@ -15,6 +15,19 @@ db.exec(`
 
 /*db.exec(`DELETE FROM submissionData`);*/
 
+async function sendFile(res, path, contentType){
+  try {
+    res.statusCode = 200;
+    res.setHeader("Content-Type", contentType);
+    res.end(await readFile(path));    
+  } catch (error) {
+    console.log(error);
+    res.statusCode = 500;
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.end("Internal Server Error!");    
+  }
+}
+
 function storeNumberToDatabase(number){
   try {
     const insert = db.prepare(`
@@ -75,33 +88,32 @@ const server = createServer((req, res) => {
 
   if (req.method === "GET") {
     if (req.url === '/') {
-
+      sendFile(res, "./public/index.html", "text/html; charset=utf-8");
     } else if (req.url === "/style.css") {
-
+      sendFile(res, "./public/style.css", "text/css; charset=utf-8");
     } else if (req.url === "/script.js") {
-
+      sendFile(res, "./public/script.js", "text/javascript; charset=utf-8");
     } else if (req.url === "/api/stats") {
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/json');
       res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
       res.end(JSON.stringify(getDistributionStats()));
     }
-  }
 
-  req.on("data", (chunk) => { // this part will store req body in body array
-    body.push(chunk);
-  })
-  .on("end", () =>{
-    body = Buffer.concat(body).toString();
-    console.log("request stream ended");
+  } else if (req.method === "OPTIONS") {
+    res.statusCode = 200;
+    res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.end();
 
-    if (req.method === "OPTIONS") {
-      res.statusCode = 200;
-      res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
-      res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-      res.end();
+  } else if (req.method === "POST") {
+    req.on("data", (chunk) => { // this part will store req body in body array
+      body.push(chunk);
+    })
+    .on("end", () => {
+      body = Buffer.concat(body).toString();
+      console.log("request stream ended");
 
-    } else if (req.method === "POST") {
       body = JSON.parse(body);
       const numberValue = body.number;
 
@@ -115,14 +127,14 @@ const server = createServer((req, res) => {
         res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
         res.end();
       }
-
-    } else {
-      res.statusCode = 404;
-      res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
-      res.setHeader('Content-Type', 'application/json');
-      res.end(JSON.stringify({error: "This route does not exist!"}));
-    }
-  });
+    });
+    
+  } else {
+    res.statusCode = 404;
+    res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify({error: "This route does not exist!"}));
+  }
 });
 
 server.listen(port, hostname, () => {
