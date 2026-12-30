@@ -110,7 +110,7 @@ const server = createServer((req, res) => {
       body = JSON.parse(body);
       const numberValue = body.number;
 
-      if (storeNumberToDatabase(numberValue) && validateNumber(numberValue)) {
+      if (validateNumber(numberValue) && storeNumberToDatabase(numberValue)) {
         res.statusCode = 200;
         res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify({submittedNumber: numberValue}));
