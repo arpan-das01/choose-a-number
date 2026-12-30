@@ -17,6 +17,18 @@ const percentage3 = document.getElementById("percentage-3");
 const percentage4 = document.getElementById("percentage-4");
 const percentage5 = document.getElementById("percentage-5");
 
+async function restorePreviousSubmission(){
+    const submittedNumber = localStorage.getItem("submittedNumber");
+
+    if (submittedNumber !== null) {
+        form.hidden = true;
+        messageContainer.hidden = true;
+        updateStats(await getStats());
+        updateStatsMessage(Number(submittedNumber));
+        statContainer.hidden = false;
+    }
+}
+
 async function submitValue(value){
     try {
         const options = {
@@ -90,6 +102,9 @@ function updateStatsMessage(value){
     statMessage.textContent = `You're among ${percentage} of the poeple!`;
 }
 
+//localStorage.removeItem("submittedNumber");
+restorePreviousSubmission();
+
 input.addEventListener("input", () => {
     if (input.value !== "" && input.checkValidity()) {
         activeMessage.textContent = "Press Enter to submit";
@@ -108,6 +123,7 @@ form.addEventListener("submit", async (event) => {
     console.log("value submitted 1");
 
     if (await submitValue(input.value)) {
+        localStorage.setItem("submittedNumber", input.value);
         activeMessage.textContent = "Your number has been submitted successfully!"
         messageContainer.hidden = false;
         updateStats(await getStats());
