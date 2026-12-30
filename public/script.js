@@ -17,8 +17,6 @@ const percentage3 = document.getElementById("percentage-3");
 const percentage4 = document.getElementById("percentage-4");
 const percentage5 = document.getElementById("percentage-5");
 
-const url = new URL("http://127.0.0.1:3000/");
-
 async function submitValue(value){
     try {
         const options = {
@@ -29,7 +27,7 @@ async function submitValue(value){
             body: JSON.stringify({ number: Number(value)})
         }
 
-        const response = await fetch(url, options);
+        const response = await fetch("/api/submit", options);
 
         if (!response.ok)
             throw new Error(`Response Status: ${response.status}`);
@@ -44,7 +42,7 @@ async function submitValue(value){
 
 async function getStats(){
     try {
-        const response = await fetch("http://127.0.0.1:3000/api/stats");
+        const response = await fetch("/api/stats");
         const stats = await response.json();
 
         if (!response.ok)

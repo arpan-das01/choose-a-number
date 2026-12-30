@@ -96,17 +96,10 @@ const server = createServer((req, res) => {
     } else if (req.url === "/api/stats") {
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/json');
-      res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
       res.end(JSON.stringify(getDistributionStats()));
     }
 
-  } else if (req.method === "OPTIONS") {
-    res.statusCode = 200;
-    res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-    res.end();
-
-  } else if (req.method === "POST") {
+  } else if (req.method === "POST" && req.url === "/api/submit") {
     req.on("data", (chunk) => { // this part will store req body in body array
       body.push(chunk);
     })
@@ -120,18 +113,15 @@ const server = createServer((req, res) => {
       if (storeNumberToDatabase(numberValue) && validateNumber(numberValue)) {
         res.statusCode = 200;
         res.setHeader('Content-Type', 'application/json');
-        res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
         res.end(JSON.stringify({submittedNumber: numberValue}));
       } else {
         res.statusCode = 500;
-        res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
         res.end();
       }
     });
     
   } else {
     res.statusCode = 404;
-    res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
     res.setHeader('Content-Type', 'application/json');
     res.end(JSON.stringify({error: "This route does not exist!"}));
   }
