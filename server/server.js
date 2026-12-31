@@ -5,6 +5,9 @@ import { readFile } from 'node:fs/promises'
 const hostname = '127.0.0.1';
 const port = 3000;
 const db = new DatabaseSync('data.db');
+const rateLimits = new Map();
+const MAX_REQUESTS = 2;
+const WINDOW_MS = 60 * 1000;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS submissionData(
@@ -14,6 +17,26 @@ db.exec(`
 `);
 
 /*db.exec(`DELETE FROM submissionData`);*/
+
+function isRateLimited(ip){
+  const currentTime = Date.now();
+  const entry = rateLimits.get(ip);
+
+  if (entry === undefined || currentTime - entry.startTime >= WINDOW_MS) {
+    rateLimits.set(ip, {
+      count: 1,
+      startTime: currentTime
+    });
+
+    return false;
+  }
+
+  if (entry.count >= MAX_REQUESTS)
+    return true;
+
+  entry.count++;
+  return false;
+}
 
 async function sendFile(res, path, contentType){
   try {
@@ -100,6 +123,14 @@ const server = createServer((req, res) => {
     }
 
   } else if (req.method === "POST" && req.url === "/api/submit") {
+    const ip = req.socket.remoteAddress;
+    if (isRateLimited(ip)) {
+      res.statusCode = 429;
+      res.setHeader("Content-Type", "text/plain");
+      res.end("Too Many Requests!");
+      return;
+    }
+
     req.on("data", (chunk) => { // this part will store req body in body array
       body.push(chunk);
     })
