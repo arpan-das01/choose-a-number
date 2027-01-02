@@ -9,7 +9,6 @@ body{
     background-color: #262626;
     /*border: 1px solid green;*/
     height: 100dvh;
-    margin: 0;
 }
 h1{
     align-self: start;
@@ -45,6 +44,8 @@ p{
 }
 #stat-message{
     justify-self: center;
+    color: yellow;
+    padding-top: 1rem;
 }
 .stats{
     display: grid;
@@ -65,13 +66,6 @@ p{
     height: 70%;
     border-radius: 1rem;
     padding: 0.1rem;
-}
-.percentage{
-    align-self: center;
-}
-#stat-message{
-    color: yellow;
-    padding-top: 1rem;
 }
 input{
     min-width: 160px;
